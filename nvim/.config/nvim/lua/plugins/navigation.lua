@@ -61,8 +61,8 @@ return {
             },
         },
         keys = {
-            { "<Leader>t", "<Cmd>NvimTreeToggle<CR>", desc = "Toggle tree (NvimTree)" },
-            { "<Leader>s", "<Cmd>NvimTreeToggle<CR>", desc = "Find file in tree (NvimTree)" },
+            { "<Leader>t", "<Cmd>NvimTreeToggle<CR>",   desc = "Toggle tree (NvimTree)" },
+            { "<Leader>s", "<Cmd>NvimTreeFindFile<CR>", desc = "Find file in tree (NvimTree)" },
         },
     },
 
