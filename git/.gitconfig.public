@@ -1,16 +1,32 @@
 [alias]
     logp = log --graph --oneline  # log pretty
     logpf = log --graph --oneline --full-history --all  # log pretty full
+    prune-gone = "!git branch -vv | awk '/: gone]/ && $1 != \"+\" {print $1}' | xargs -r -p git branch -D"
+    # git wtr <branch_name>
+    wtr = "!f() { \
+        : \"${1:?branch required}\"; \
+        main=$(git worktree list --porcelain | sed -n '1s/^worktree //p'); \
+        dir=\"$main.worktrees/$(echo \"$1\" | tr '/' '-')\"; \
+        git fetch origin \"$1\" && git worktree add \"$dir\" \"origin/$1\" && echo \"-> $dir\"; \
+    }; f"
+    # git wtrm <branch_name>
+    wtrm = "!f() { \
+        : \"${1:?branch required}\"; \
+        main=$(git worktree list --porcelain | sed -n '1s/^worktree //p'); \
+        git worktree remove \"$main.worktrees/$(echo \"$1\" | tr '/' '-')\"; \
+    }; f"
 [commit]
     gpgsign = true
     verbose = true
 [core]
     editor = nvim
-    pager = less -X -F
+    pager = less -X -F --mouse
 [fetch]
     prune = true
 [init]
     defaultBranch = main
+[log]
+    date = local
 [merge]
     conflictstyle = zdiff3
 [pull]
