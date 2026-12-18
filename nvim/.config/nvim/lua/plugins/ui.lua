@@ -8,7 +8,6 @@ return {
 
     {
         "romgrk/barbar.nvim",
-        version = "^1.0.0", -- only update when a new 1.x version is released
         lazy = false,
         priority = 100,
         dependencies = {
@@ -113,6 +112,8 @@ return {
         keys = {
             { "<leader>n", function() require("snacks").notifier.show_history() end, desc = "Notification history (snacks)" },
             { "z=",        function() require("snacks").picker.spelling() end,       desc = "Spelling suggestions (snacks)" },
+            { "<leader>.", function() require("snacks").scratch() end,               desc = "Toggle scratch buffer (snacks)" },
+            { "<leader>S", function() require("snacks").scratch.select() end,        desc = "Select scratch buffer (snacks)" },
         }
     },
 }

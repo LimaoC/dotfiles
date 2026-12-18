@@ -62,6 +62,7 @@ return {
         },
         keys = {
             { "<Leader>t", "<Cmd>NvimTreeToggle<CR>", desc = "Toggle tree (NvimTree)" },
+            { "<Leader>s", "<Cmd>NvimTreeToggle<CR>", desc = "Find file in tree (NvimTree)" },
         },
     },
 
@@ -95,7 +96,6 @@ return {
 
     {
         "folke/trouble.nvim",
-        version = "*",
         dependencies = { "nvim-tree/nvim-web-devicons" },
         init = function()
             -- Disable diagnostic virtual text (in favour of trouble.nvim)
@@ -118,10 +118,17 @@ return {
     {
         "ibhagwan/fzf-lua",
         dependencies = { "nvim-tree/nvim-web-devicons" }, -- icon support
-        opts = {
-            "borderless-full",
-            fzf_colors = true, -- automatically generate colour scheme from nvim colour scheme
-        },
+        opts = function()
+            return {
+                "borderless-full",
+                fzf_colors = true, -- automatically generate colour scheme from nvim colour scheme
+                actions = {
+                    files = {
+                        ["enter"] = require("fzf-lua").actions.file_edit,
+                    }
+                }
+            }
+        end,
         keys = {
             {
                 "<D-F>",
