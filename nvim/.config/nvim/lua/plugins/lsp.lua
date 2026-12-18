@@ -8,6 +8,7 @@ local treesitter_ensure_installed = {
     "markdown",
     "markdown_inline",
     "python",
+    "terraform",
     "vim",
     "vimdoc"
 }
@@ -19,6 +20,7 @@ local mason_ensure_installed = {
     -- "julials",
     "pylsp",
     -- "rust_analyzer",  -- rust_analyzer@2024-10-21
+    "terraformls",
     -- "texlab",
 }
 
@@ -240,6 +242,15 @@ return {
                             settings = { pylsp = { plugins = { pycodestyle = { maxLineLength = 88 } } } }
                         })
                     end,
+                    terraformls = function()
+                        require("lspconfig").terraformls.setup({})
+                        vim.api.nvim_create_autocmd({ "BufWritePre" }, {
+                            pattern = { "*.tf", "*.tfvars" },
+                            callback = function()
+                                vim.lsp.buf.format()
+                            end,
+                        })
+                    end,
                     texlab = function()
                         require("lspconfig").texlab.setup({
                             -- Disable texlab formatter, I don't like auto-indenting
@@ -260,8 +271,12 @@ return {
         cmd = { "ConformInfo" },
         opts = {
             formatters_by_ft = {
+                json = { "jq" },
+                jsonc = { "jq" },
                 python = { "isort", "black" },
                 markdown = { "injected" },
+                terraform = { "terraform_fmt" },
+                yaml = { "yq" },
             },
             format_on_save = function(bufnr)
                 -- Disable on certain filetypes
@@ -275,6 +290,9 @@ return {
                 end
                 return { timeout_ms = 500, lsp_format = "fallback" }
             end
+        },
+        keys = {
+            { "<Leader>f", function() require("conform").format({ lsp_format = "fallback", async = false, timeout_ms = 500 }) end }
         },
     },
 
